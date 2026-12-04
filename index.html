@@ -1763,7 +1763,7 @@
       return { vao, count: COUNT };
     }
 
-    // 8.3 树顶立体玫瑰蕾丝粒子爱心
+    // 8.3 树顶立体五角星粒子（由原玫瑰爱心改造）
     function buildHeartParticles() {
       const rng = createRNG(5201316);
       const COUNT = Math.round(9000 * qualityScale);
@@ -1771,24 +1771,39 @@
       const info = new Float32Array(COUNT * 4);
 
       const scaleX = 0.0445;
-      const scaleY = 0.0365;
-      const heartCenterY = TREE_Y_MAX + 0.70;
+      const scaleY = 0.0445;
+      const starCenterY = TREE_Y_MAX + 0.70;
+
+      // 五角星轮廓：10 个顶点（外/内半径交替），第一颗尖朝上
+      const R_OUT = 16.0;
+      const R_IN = 6.11;
+      const starVerts = [];
+      for (let k = 0; k < 10; k++) {
+        const ang = Math.PI / 2 + k * Math.PI / 5;
+        const rr = (k % 2 === 0) ? R_OUT : R_IN;
+        starVerts.push([Math.cos(ang) * rr, Math.sin(ang) * rr]);
+      }
 
       for (let i = 0; i < COUNT; i++) {
-        const t = rng() * Math.PI * 2;
-        const hx0 = 16 * Math.pow(Math.sin(t), 3);
-        const hy0 = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+        // 均匀取星形轮廓上一点（沿 10 条边等概率）
+        const e = Math.floor(rng() * 10);
+        const segS = rng();
+        const vA = starVerts[e];
+        const vB = starVerts[(e + 1) % 10];
+        const ox = vA[0] + (vB[0] - vA[0]) * segS;
+        const oy = vA[1] + (vB[1] - vA[1]) * segS;
+        const t = Math.atan2(oy, ox);
 
         let radial, rimWeight, zDepth;
         if (i < COUNT * 0.40) {
-          radial = mix(0.88, 1.03, Math.pow(rng(), 0.75));
+          radial = mix(0.90, 1.02, Math.pow(rng(), 0.75));
           rimWeight = 1.0;
           zDepth = (rng() + rng() - 1.0) * 0.14;
         } else {
           const spiralArm = Math.floor(rng() * 5);
           const u = Math.pow(rng(), 0.56);
           const laceWave = Math.sin(t * 5.0 + u * 11.0 + spiralArm * 1.25);
-          radial = clamp(u * 0.90 + laceWave * 0.075, 0.08, 0.93);
+          radial = clamp(u * 0.90 + laceWave * 0.05, 0.06, 0.95);
           rimWeight = mix(0.18, 0.65, radial) * (0.65 + 0.35 * Math.abs(laceWave));
           const puff = Math.sqrt(Math.max(0.0, 1.0 - radial * radial * 0.85));
           const side = rng() < 0.5 ? -1 : 1;
@@ -1796,8 +1811,8 @@
         }
 
         const p4 = i * 4;
-        pos[p4] = hx0 * scaleX * radial + (rng() - 0.5) * 0.022;
-        pos[p4 + 1] = heartCenterY + hy0 * scaleY * radial + (rng() - 0.5) * 0.020;
+        pos[p4] = ox * scaleX * radial + (rng() - 0.5) * 0.022;
+        pos[p4 + 1] = starCenterY + oy * scaleY * radial + (rng() - 0.5) * 0.020;
         pos[p4 + 2] = zDepth;
         pos[p4 + 3] = rimWeight;
         info[p4] = rng();
