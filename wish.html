@@ -957,7 +957,8 @@
 
     // 独立祝福版：默认即优雅启用纯英文高定祝福，支持 URL 参数定制与可视化实时编辑
     const DEFAULT_TITLE = 'Merry Christmas';
-    const DEFAULT_MSG = 'May starlight and warmth\nfill your winter night,\nand every wish come true.';
+    const DEFAULT_TO = 'YOU';
+    const DEFAULT_MSG = '遇见好天气\n走向更广阔的未来\n遇见不同的风\n被治愈\n被记住\n永远健康、快乐、舒展\n下一站\n明朗!!!\n开阔!!!';
     const WISH_PRESETS = [
       { title: 'Merry Christmas', msg: 'May starlight and warmth\nfill your winter night,\nand every wish come true.' },
       { title: 'Merry Christmas', msg: 'Under a sky of fallen stars,\nmy favorite winter miracle\nwill always be you.' },
@@ -974,7 +975,7 @@
 
     const greetingState = {
       title: greetTitleParam || DEFAULT_TITLE,
-      to: greetToParam,
+      to: greetToParam || DEFAULT_TO,
       msg: greetMsgParam ? greetMsgParam.split('|').join('\n') : DEFAULT_MSG,
       from: greetFromParam
     };
