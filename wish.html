@@ -218,7 +218,7 @@
       font-family: var(--font-serif-en);
       font-style: italic;
       font-weight: 300;
-      font-size: clamp(22px, 2.35vw, 30px);
+      font-size: clamp(15px, 1.65vw, 19px);
       letter-spacing: 0.08em;
       background: linear-gradient(120deg, #ffffff 15%, var(--ui-grad-a) 55%, var(--ui-grad-b) 100%);
       -webkit-background-clip: text;
@@ -301,7 +301,7 @@
         margin-bottom: 8px;
       }
       .greet-to-name {
-        font-size: clamp(18px, 4.8vw, 23px);
+        font-size: clamp(13px, 3.5vw, 16px);
       }
       .greet-lines {
         gap: 2px;
@@ -957,7 +957,7 @@
 
     // 独立祝福版：默认即优雅启用纯英文高定祝福，支持 URL 参数定制与可视化实时编辑
     const DEFAULT_TITLE = 'Merry Christmas';
-    const DEFAULT_TO = 'YOU';
+    const DEFAULT_TO = 'you';
     const DEFAULT_MSG = '遇见好天气\n走向更广阔的未来\n遇见不同的风\n被治愈\n被记住\n永远健康、快乐、舒展\n下一站\n明朗!!!\n开阔!!!';
     const WISH_PRESETS = [
       { title: 'Merry Christmas', msg: 'May starlight and warmth\nfill your winter night,\nand every wish come true.' },
@@ -989,13 +989,9 @@
       if (cleanTo) {
         greetToEl.style.display = 'flex';
         greetToEl.innerHTML = '';
-        const lbl = document.createElement('span');
-        lbl.className = 'greet-to-label';
-        lbl.textContent = 'TO';
         const nm = document.createElement('span');
         nm.className = 'greet-to-name';
-        nm.textContent = cleanTo;
-        greetToEl.appendChild(lbl);
+        nm.textContent = `For ${cleanTo}`;
         greetToEl.appendChild(nm);
 
         launchForEl.textContent = `For ${cleanTo}`;
